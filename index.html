@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Réservation véhicule</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f5f5f5;
+        margin: 0;
+    }
+
+    .container {
+        max-width: 900px;
+        margin: 40px auto;
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+        text-align: center;
+    }
+
+    .cars {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 20px;
+    }
+
+    .car {
+        flex: 1;
+        border: 2px solid #ddd;
+        border-radius: 10px;
+        padding: 10px;
+        cursor: pointer;
+        text-align: center;
+    }
+
+    .car.selected {
+        border-color: #007bff;
+        background: #e6f0ff;
+    }
+
+    .car img {
+        width: 100%;
+        border-radius: 8px;
+    }
+
+    form {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    input, button {
+        padding: 10px;
+        font-size: 16px;
+    }
+
+    button {
+        background: #007bff;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #0056b3;
+    }
+
+    .success {
+        color: green;
+        text-align: center;
+        display: none;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Réserver un véhicule</h2>
+
+    <div class="cars">
+        <div class="car" data-car="Citadine">
+            <img src="https://via.placeholder.com/200x120" />
+            <p>Citadine</p>
+        </div>
+
+        <div class="car" data-car="SUV">
+            <img src="https://via.placeholder.com/200x120" />
+            <p>SUV</p>
+        </div>
+
+        <div class="car" data-car="Luxe">
+            <img src="https://via.placeholder.com/200x120" />
+            <p>Luxe</p>
+        </div>
+    </div>
+
+    <form id="bookingForm">
+        <input type="text" placeholder="Nom complet" required>
+        <input type="email" placeholder="Email" required>
+
+        <label>Date de début :</label>
+        <input type="date" required>
+
+        <label>Date de fin :</label>
+        <input type="date" required>
+
+        <button type="submit">Réserver</button>
+    </form>
+
+    <p class="success">✅ Réservation envoyée !</p>
+</div>
+
+<script>
+    const cars = document.querySelectorAll(".car");
+    let selectedCar = null;
+
+    cars.forEach(car => {
+        car.addEventListener("click", () => {
+            cars.forEach(c => c.classList.remove("selected"));
+            car.classList.add("selected");
+            selectedCar = car.dataset.car;
+        });
+    });
+
+    const form = document.getElementById("bookingForm");
+    const successMsg = document.querySelector(".success");
+
+    form.addEventListener("submit", function(e) {
+        e.preventDefault();
+
+        if (!selectedCar) {
+            alert("Veuillez sélectionner un véhicule !");
+            return;
+        }
+
+        successMsg.style.display = "block";
+        form.reset();
+        document.querySelectorAll(".car").forEach(c => c.classList.remove("selected"));
+
+        console.log("Véhicule choisi :", selectedCar);
+    });
+</script>
+
+
+
+</body>
+</html>
